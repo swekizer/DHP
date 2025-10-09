@@ -1,44 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Interactive World Map</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underrepresented Women Across the World</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="site-header">
-        <h1>Historical Women: Non‑Western Movements</h1>
-        <p>Click pins to learn about leaders and their impact.</p>
-    </header>
+    <div class="header">
+        <h1>🌍 Underrepresented Women Who Changed the World</h1>
+        <p class="subtitle">Celebrating remarkable women from non-Western movements across history</p>
+    </div>
 
-    <main class="layout">
-        <div class="toolbar" role="region" aria-label="Map tools">
-            <input id="search" type="search" placeholder="Search name, country, field..." aria-label="Search" />
-            <button id="btn-spotlight" type="button" title="Highlight a random person">Spotlight</button>
-            <button id="btn-quiz" type="button" title="Start a quick quiz">Start Quiz</button>
-            <span id="score" aria-live="polite"></span>
+    <div class="controls">
+        <div class="search-container">
+            <input type="text" id="searchBox" placeholder="🔍 Search by name, location, or field..." />
+            <button id="clearSearch">✖</button>
         </div>
-        <div id="map"></div>
-        <aside id="sidebar" aria-live="polite">
-            <div id="details">
-                <h2>Explore the map</h2>
-                <p>Select a pin to see details here.</p>
+        
+        <div class="filter-container">
+            <select id="fieldFilter">
+                <option value="">Filter by Field</option>
+            </select>
+            
+            <select id="centuryFilter">
+                <option value="">Filter by Era</option>
+            </select>
+            
+            <select id="continentFilter">
+                <option value="">Filter by Continent</option>
+            </select>
+            
+            <button id="resetFilters">Reset All</button>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number" id="totalCount">0</span>
+            <span class="stat-label">Women Featured</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="countriesCount">0</span>
+            <span class="stat-label">Regions</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="fieldsCount">0</span>
+            <span class="stat-label">Fields</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="visibleCount">0</span>
+            <span class="stat-label">Currently Shown</span>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div id="popup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-name"></h2>
+                    <div class="modal-meta">
+                        <span class="badge year-badge" id="modal-year"></span>
+                        <span class="badge location-badge" id="modal-location"></span>
+                    </div>
+                    <div class="modal-work">
+                        <h3>Notable Contributions</h3>
+                        <p id="modal-work"></p>
+                    </div>
+                    <div class="modal-source">
+                        <h3>Sources</h3>
+                        <ul id="modal-source"></ul>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-prev" id="prevPerson">← Previous</button>
+                        <button class="btn-next" id="nextPerson">Next →</button>
+                    </div>
+                </div>
             </div>
-        </aside>
-    </main>
+        </div>
+    </div>
 
-    <footer class="site-footer">
-        <span>Data source: CSV in this project.</span>
-    </footer>
+    <div class="legend">
+        <h3>Era Colors</h3>
+        <div class="legend-item"><span class="legend-color" style="background: #FF6B9D;"></span> Ancient (Before 1000)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #C44569;"></span> Medieval (1000-1500)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #8B5FBF;"></span> Early Modern (1500-1800)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #6C5CE7;"></span> 19th Century (1800-1900)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #00B894;"></span> 20th Century+ (1900+)</div>
+    </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <div class="info-panel">
+        <button id="toggleInfo">ℹ️ About</button>
+        <div id="infoContent" class="info-content">
+            <h3>About This Project</h3>
+            <p>This interactive map showcases remarkable women from non-Western movements who made significant contributions to science, politics, medicine, and society throughout history.</p>
+            <p><strong>How to use:</strong></p>
+            <ul>
+                <li>Click on any pin to learn about a remarkable woman</li>
+                <li>Use the search box to find specific people or fields</li>
+                <li>Filter by field, era, or region</li>
+                <li>Navigate between profiles using the modal arrows</li>
+                <li>Pins are colored by historical era</li>
+                <li>View image information in the detailed popups</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
-
