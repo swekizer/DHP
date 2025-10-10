@@ -5,38 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Underrepresented Women Across the World</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="header">
-        <h1>🌍 Underrepresented Women Who Changed the World</h1>
-        <p class="subtitle">Celebrating remarkable women from non-Western movements across history</p>
+        <h1>Underrepresented Women Who Changed the World</h1>
+        <p class="subtitle">A comprehensive analysis of remarkable women from non-Western movements across history</p>
     </div>
 
     <div class="controls">
         <div class="search-container">
-            <input type="text" id="searchBox" placeholder="🔍 Search by name, location, or field..." />
-            <button id="clearSearch">✖</button>
+            <input type="text" id="searchBox" placeholder="Search by name, location, or field..." />
+            <button id="clearSearch">Clear</button>
         </div>
         
         <div class="filter-container">
-            <select id="fieldFilter">
-                <option value="">Filter by Field</option>
-            </select>
-            
-            <select id="centuryFilter">
-                <option value="">Filter by Era</option>
-            </select>
-            
-            <select id="continentFilter">
-                <option value="">Filter by Continent</option>
-            </select>
-            
+            <!-- Filters removed -->
+            <!-- Keep the reset button for layout consistency -->
             <button id="resetFilters">Reset All</button>
         </div>
     </div>
 
-    <div class="stats-bar">
+    <!-- <div class="stats-bar">
         <div class="stat-item">
             <span class="stat-number" id="totalCount">0</span>
             <span class="stat-label">Women Featured</span>
@@ -53,7 +48,7 @@
             <span class="stat-number" id="visibleCount">0</span>
             <span class="stat-label">Currently Shown</span>
         </div>
-    </div>
+    </div> -->
 
     <div id="map"></div>
 
@@ -61,9 +56,6 @@
         <div class="modal-content">
             <span class="close-button">&times;</span>
             <div class="modal-body">
-                <div class="modal-image">
-                    <img id="modal-img" src="" alt="">
-                </div>
                 <div class="modal-info">
                     <h2 id="modal-name"></h2>
                     <div class="modal-meta">
@@ -88,16 +80,16 @@
     </div>
 
     <div class="legend">
-        <h3>Era Colors</h3>
-        <div class="legend-item"><span class="legend-color" style="background: #FF6B9D;"></span> Ancient (Before 1000)</div>
-        <div class="legend-item"><span class="legend-color" style="background: #C44569;"></span> Medieval (1000-1500)</div>
-        <div class="legend-item"><span class="legend-color" style="background: #8B5FBF;"></span> Early Modern (1500-1800)</div>
-        <div class="legend-item"><span class="legend-color" style="background: #6C5CE7;"></span> 19th Century (1800-1900)</div>
-        <div class="legend-item"><span class="legend-color" style="background: #00B894;"></span> 20th Century+ (1900+)</div>
+        <h3>Historical Periods</h3>
+        <div class="legend-item"><span class="legend-color" style="background: #8b5cf6;"></span> Ancient (Before 1000)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #6366f1;"></span> Medieval (1000-1500)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #3b82f6;"></span> Early Modern (1500-1800)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #06b6d4;"></span> 19th Century (1800-1900)</div>
+        <div class="legend-item"><span class="legend-color" style="background: #10b981;"></span> 20th Century+ (1900+)</div>
     </div>
 
     <div class="info-panel">
-        <button id="toggleInfo">ℹ️ About</button>
+        <button id="toggleInfo">About</button>
         <div id="infoContent" class="info-content">
             <h3>About This Project</h3>
             <p>This interactive map showcases remarkable women from non-Western movements who made significant contributions to science, politics, medicine, and society throughout history.</p>
@@ -114,6 +106,7 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
